@@ -1,0 +1,35 @@
+{
+    "timestamp_utc": "2026-11-26T06:36:33.702650+00:00",
+    "target_scope": "127.0.0.1",
+    "open_port_findings": [
+        {
+            "port": 445,
+            "state": "OPEN",
+            "banner": "Open (Banner timeout)",
+            "service": "SMB",
+            "risk": "Exposed SMB File Sharing Service",
+            "cvss_score": 8.1,
+            "severity": "HIGH",
+            "impact": "Susceptible to lateral movement, credential relay attacks, and wormable exploits if unpatched.",
+            "remediation": "Block Port 445 at the host firewall for external interfaces and disable SMBv1."
+        }
+    ],
+    "intrusion_log_alerts": [
+        {
+            "attacker_ip": "192.168.56.105",
+            "failed_attempts": 5,
+            "targeted_accounts": [
+                "admin",
+                "root"
+            ],
+            "threat_type": "SSH Brute-Force / Credential Stuffing",
+            "recommended_action": "Block 192.168.56.105 via ufw/iptables and enforce Fail2Ban + SSH key-only login."
+        }
+    ],
+    "tunnel_defense_check": {
+        "host": "www.honeywell.com",
+        "status": "SECURE",
+        "tls_version": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384"
+    }
+}
